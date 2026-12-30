@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b6b8f">
+<title>العيادة الذكية — د. ندى سليمان</title>
+<style>
+:root{--p:#0b6b8f;--p2:#e85d75;--bg:#eef6fb;--card:#fff;--txt:#16324a;--mut:#6a8296;--brd:#d7e6f0;--ok:#12805c;--bad:#c62828}
+body.dark{--bg:#0f1c26;--card:#162a38;--txt:#e6f1f7;--mut:#9db7c8;--brd:#24404f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Tahoma,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--txt);padding:12px 12px 80px;transition:.3s}
+.top{background:var(--card);border:1px solid var(--brd);border-bottom:4px solid var(--p2);border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.top .lg{width:56px;height:56px;flex:0 0 56px}
+.top h1{font-size:18px;color:var(--p);font-weight:800}
+.top p{font-size:12px;color:var(--mut);margin-top:2px}
+.top button{margin-right:auto;background:var(--bg);border:1px solid var(--brd);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--txt)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button{flex:1 1 30%;padding:11px 6px;border:1px solid var(--brd);background:var(--card);border-radius:12px;font-size:13px;font-weight:700;color:var(--txt);cursor:pointer}
+.tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--brd);border-right:5px solid var(--p2);border-radius:14px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--p)}
+.stat span{font-size:11px;color:var(--mut)}
+h2{font-size:16px;color:var(--p);margin:14px 4px 8px}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 4px;font-weight:700}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--brd);border-radius:10px;font-size:14px;font-family:inherit;background:var(--card);color:var(--txt)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{border:none;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--p);color:#fff}
+.btn.s{background:var(--ok);color:#fff}
+.btn.g{background:var(--bg);color:var(--txt);border:1px solid var(--brd)}
+.btn.d{background:#fde8e8;color:var(--bad);border:1px solid #f5c2c2}
+.btn.w{background:#25D366;color:#fff}
+.btn.sm{padding:7px 11px;font-size:12px}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.b1{background:#dff5ea;color:#11664a}.b2{background:#fff3cd;color:#856404}.b3{background:#fde8e8;color:#9b1c1c}.b4{background:#dbeafe;color:#1e40af}
+.empty{text-align:center;color:var(--mut);font-size:13px;padding:14px}
+.item{border-bottom:1px dashed var(--brd);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.item:last-child{border:none}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
+.ph{border:1px solid var(--brd);border-radius:12px;overflow:hidden;background:var(--bg);position:relative}
+.ph img{width:100%;height:110px;object-fit:cover;display:block}
+.ph .t{padding:5px 7px;font-size:10.5px;color:var(--p);font-weight:700}
+.ph .d{font-size:9.5px;color:var(--mut);padding:0 7px 6px}
+.ph .x{position:absolute;top:5px;left:5px;background:rgba(198,40,40,.9);color:#fff;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:11px}
+.cap{width:100%;padding:14px;border:2px dashed var(--p);background:transparent;color:var(--p);border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;margin-top:10px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:99}
+.ov.on{display:flex}
+.modal{background:var(--card);border-radius:16px;padding:16px;width:100%;max-width:430px;max-height:88vh;overflow:auto}
+.toast{position:fixed;bottom:78px;right:50%;transform:translateX(50%);background:#123;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.3s;z-index:999}
+.toast.on{opacity:1}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:120;padding:14px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:75vh;border-radius:10px}
+.lb button{margin-top:12px}
+@media(min-width:700px){.tabs button{flex:1}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <svg class="lg" viewBox="0 0 100 100">
+    <path d="M50 90C50 90 12 66 12 38a22 22 0 0 1 38-14 22 22 0 0 1 38 14c0 28-38 52-38 52z" fill="#0b6b8f"/>
+    <path d="M50 78C50 78 24 61 24 41a14 14 0 0 1 26-6 14 14 0 0 1 26 6c0 20-26 37-26 37z" fill="#fff"/>
+    <circle cx="50" cy="45" r="9" fill="#e85d75"/>
+    <path d="M42 58a10 10 0 0 0 16 0z" fill="#e85d75"/>
+    <path d="M68 16h16v8h-16z" fill="#e85d75"/><path d="M72 12h8v16h-8z" fill="#e85d75"/>
+  </svg>
+  <div>
+    <h1>العيادة الذكية</h1>
+    <p>د. ندى سليمان — النساء والتوليد</p>
+  </div>
+  <button onclick="toggleDark()" id="dk">🌙</button>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+
+<div class="ov" id="ov"><div class="modal" id="mb"></div></div>
+<div class="lb" id="lb">
+  <img id="lbImg" src="">
+  <div id="lbInfo" style="color:#fff;text-align:center;margin-top:8px;font-size:13px"></div>
+  <button class="btn g" onclick="document.getElementById('lb').classList.remove('on')">إغلاق</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ التخزين ============ */
+const K='nadi_clinic_final_v1';
+let st=JSON.parse(localStorage.getItem(K)||'null')||seed();
+function seed(){
+  const t=new Date(), iso=d=>d.toISOString().slice(0,10);
+  return {
+    dark:false, color:'#0b6b8f',
+    settings:{name:'العيادة الذكية — د. ندى سليمان',wa:'+2499XXXXXXXX',pin:''},
+    patients:[
+      {id:'P1',name:'فاطمة أحمد',phone:'249911111111',age:28,lmp:iso(new Date(t-24*7*864e5)),g:2,p:1,risk:'low',bp:'110/70',wt:67,hist:'سليمة',visits:[],tests:[],photos:[]},
+      {id:'P2',name:'آمنة عثمان',phone:'249922222222',age:34,lmp:iso(new Date(t-31*7*864e5)),g:3,p:2,risk:'high',bp:'145/95',wt:82,hist:'سكري حمل سابق',visits:[],tests:[],photos:[]}
+    ],
+    appts:[
+      {id:'A1',pid:'P1',date:iso(new Date(t+864e5)),time:'10:00',type:'متابعة',status:'scheduled'},
+      {id:'A2',pid:'P2',date:iso(new Date(t+864e5)),time:'11:30',type:'متابعة خطر',status:'scheduled'}
+    ],
+    invoices:[
+      {id:'I1',pid:'P1',date:iso(new Date(t-5*864e5)),items:[{n:'استشارة',pr:25000,q:1}],disc:0,paid:25000,method:'نقداً'}
+    ],
+    payments:[], messages:[]
+  };
+}
+function save(){localStorage.setItem(K,JSON.stringify(st))}
+const $=s=>document.querySelector(s);
+const P=id=>st.patients.find(x=>x.id===id);
+const wk=l=>Math.max(0,Math.floor((Date.now()-new Date(l))/864e5/7));
+const money=n=>(Number(n)||0).toLocaleString('en-US')+' ج.س';
+const datef=d=>new Date(d).toLocaleDateString('ar-EG',{year:'numeric',month:'short',day:'numeric'});
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+function modal(h){$('#mb').innerHTML=h;$('#ov').classList.add('on')}
+function closeM(){$('#ov').classList.remove('on')}
+$('#ov').onclick=e=>{if(e.target.id==='ov')closeM()};
+
+/* ============ المظهر ============ */
+function applyTheme(){
+  document.body.classList.toggle('dark',st.dark);
+  document.documentElement.style.setProperty('--p',st.color);
+  $('#dk').textContent=st.dark?'☀️':'🌙';
+}
+function toggleDark(){st.dark=!st.dark;save();applyTheme()}
+const COLORS=['#0b6b8f','#7c3aed','#db2777','#0d9488','#2563eb','#c2185b'];
+
+/* ============ التبويبات ============ */
+const TABS=[
+  ['appts','المواعيد'],['book','حجز المريضة'],['patients','المرضى'],
+  ['follow','المتابعة'],['report','التقرير'],['messages','الرسائل'],['settings','الإعدادات']
+];
+let tab='appts';
+function drawTabs(){
+  $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+}
+window.go=k=>{tab=k;drawTabs();draw()};
+function draw(){
+  const v=$('#view');
+  if(tab==='appts')v.innerHTML=vAppts();
+  else if(tab==='book')v.innerHTML=vBook();
+  else if(tab==='patients')v.innerHTML=vPatients();
+  else if(tab==='follow')v.innerHTML=vFollow();
+  else if(tab==='report')v.innerHTML=vReport();
+  else if(tab==='messages')v.innerHTML=vMessages();
+  else v.innerHTML=vSettings();
+}
+
+/* ============ لوحة المواعيد ============ */
+function vAppts(){
+  const today=new Date().toISOString().slice(0,10);
+  const tmrw=new Date(Date.now()+864e5).toISOString().slice(0,10);
+  const todayA=st.appts.filter(a=>a.date===today);
+  const tmrwA=st.appts.filter(a=>a.date===tmrw);
+  const near=st.patients.filter(p=>wk(p.lmp)>=37).length;
+  const list=arr=>arr.length?arr.map(a=>{const p=P(a.pid);return `<div class="item"><div><b>${esc(p?.name||'-')}</b><br><span style="font-size:12px;color:var(--mut)">${a.time} — ${a.type}</span></div>
+    <div><button class="btn w sm" onclick="waRemind('${a.id}')">تذكير</button> <button class="btn g sm" onclick="doneApt('${a.id}')">تم</button></div></div>`}).join(''):'<div class="empty">لا توجد مواعيد</div>';
+  return `
+    <div class="stats">
+      <div class="stat"><b>${st.patients.length}</b><span>المرضى</span></div>
+      <div class="stat"><b>${todayA.length}</b><span>مواعيد اليوم</span></div>
+      <div class="stat"><b>${near}</b><span>قرب الولادة</span></div>
+    </div>
+    <h2>اليوم</h2><div class="card">${list(todayA)}</div>
+    <h2>غداً: أرسلي التذكير</h2><div class="card">${list(tmrwA)}</div>
+    <h2>لاحقاً</h2><div class="card">${list(st.appts.filter(a=>a.date>tmrw))}</div>`;
+}
+window.waRemind=id=>{
+  const a=st.appts.find(x=>x.id===id); const p=P(a.pid);
+  const txt=`مرحباً ${p.name} 🌸\nتذكير بموعدك في ${st.settings.name}\n📅 ${datef(a.date)} ⏰ ${a.time}\nنوع الزيارة: ${a.type}`;
+  st.messages.push({to:p.phone,name:p.name,text:txt,at:new Date().toISOString()}); save();
+  window.open(`https://wa.me/${String(p.phone).replace(/\D/g,'')}?text=${encodeURIComponent(txt)}`,'_blank');
+};
+window.doneApt=id=>{const a=st.appts.find(x=>x.id===id);a.status='done';save();draw();toast('تم إتمام الموعد')};
+
+/* ============ حجز موعد ============ */
+function vBook(){
+  return `<div class="card"><h2 style="margin-top:0">حجز موعد جديد</h2>
+    <label>المريضة</label><select id="b_p">${st.patients.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+    <div class="row"><div><label>التاريخ</label><input id="b_d" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+    <div><label>الوقت</label><input id="b_t" type="time" value="10:00"></div></div>
+    <label>نوع الزيارة</label><select id="b_ty"><option>استشارة أولى</option><option>متابعة</option><option>سونار</option><option>متابعة خطر</option></select>
+    <button class="btn p" style="width:100%;margin-top:12px" onclick="saveApt()">حفظ الموعد</button>
+  </div>
+  <div class="card"><h2 style="margin-top:0">إضافة مريضة جديدة</h2>
+    <div class="row"><div><label>الاسم</label><input id="n_n"></div><div><label>الهاتف</label><input id="n_ph"></div></div>
+    <div class="row3"><div><label>العمر</label><input id="n_a" type="number"></div><div><label>آخر دورة</label><input id="n_l" type="date"></div><div><label>الخطر</label><select id="n_r"><option value="low">منخفض</option><option value="mid">متوسط</option><option value="high">عالي</option></select></div></div>
+    <button class="btn s" style="width:100%;margin-top:12px" onclick="savePatient()">حفظ المريضة</button>
+  </div>`;
+}
+window.saveApt=()=>{
+  st.appts.push({id:'A'+Date.now(),pid:$('#b_p').value,date:$('#b_d').value,time:$('#b_t').value,type:$('#b_ty').value,status:'scheduled'});
+  save();go('appts');toast('تم حفظ الموعد');
+};
+window.savePatient=()=>{
+  const n=$('#n_n').value.trim(), ph=$('#n_ph').value.trim();
+  if(!n||!ph){toast('الاسم والهاتف مطلوبان');return}
+  st.patients.push({id:'P'+Date.now(),name:n,phone:ph.replace(/\D/g,''),age:+$('#n_a').value||0,lmp:$('#n_l').value||new Date().toISOString().slice(0,10),g:1,p:0,risk:$('#n_r').value,bp:'',wt:0,hist:'',visits:[],tests:[],photos:[]});
+  save();go('patients');toast('تمت إضافة المريضة');
+};
+
+/* ============ المرضى ============ */
+function vPatients(){
+  return `<div class="card"><input placeholder="🔍 بحث بالاسم أو الهاتف..." oninput="filterP(this.value)"></div>
+    <div id="plist">${plistHtml(st.patients)}</div>`;
+}
+function plistHtml(arr){
+  return arr.length?arr.map(p=>{const w=wk(p.lmp);const ph=(p.photos||[]).length;
+    return `<div class="card"><div class="item" style="border:none;padding:0">
+      <div><b>${esc(p.name)}</b><br><span style="font-size:12px;color:var(--mut)">${p.phone} — أسبوع ${w} — ${p.risk==='high'?'<span class="badge b3">خطر عالي</span>':p.risk==='mid'?'<span class="badge b2">متوسط</span>':'<span class="badge b1">منخفض</span>'}</span></div>
+      <div><button class="btn p sm" onclick="openP('${p.id}')">فتح الملف</button></div></div></div>`;
+  }).join(''):'<div class="empty">لا يوجد مرضى</div>';
+}
+window.filterP=q=>{$('#plist').innerHTML=plistHtml(st.patients.filter(p=>p.name.includes(q)||p.phone.includes(q)));};
+
+/* ============ الملف الطبي ============ */
+window.openP=id=>{
+  const p=P(id), w=wk(p.lmp), edd=new Date(new Date(p.lmp).getTime()+280*864e5).toISOString().slice(0,10);
+  const ph=(p.photos||[]);
+  $('#view').innerHTML=`
+    <button class="btn g sm" onclick="go('patients')">↩ رجوع</button>
+    <div class="card" style="margin-top:10px">
+      <h2 style="margin-top:0">${esc(p.name)}</h2>
+      <div class="row3"><div><label>العمر</label><b>${p.age}</b></div><div><label>الهاتف</label><b>${p.phone}</b></div><div><label>G/P</label><b>${p.g} / ${p.p}</b></div></div>
+      <div class="row3"><div><label>الضغط</label><b>${p.bp||'-'}</b></div><div><label>الوزن</label><b>${p.wt||'-'}</b></div><div><label>الخطر</label><b>${p.risk}</b></div></div>
+      <div class="row"><div><label>آخر دورة</label><b>${datef(p.lmp)}</b></div><div><label>الولادة المتوقعة</label><b>${datef(edd)}</b></div></div>
+      <div style="margin-top:10px"><b>الأسبوع ${w} من 40</b>
+        <div style="height:14px;background:var(--bg);border-radius:10px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.min(100,w/40*100)}%;background:linear-gradient(90deg,var(--p2),var(--p))"></div></div>
+      </div>
+      <div style="margin-top:10px"><label>التاريخ الطبي</label>${esc(p.hist||'-')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn w sm" onclick="waPatient('${p.id}')">واتساب</button>
+        <button class="btn g sm" onclick="addVisit('${p.id}')">+ زيارة</button>
+        <button class="btn g sm" onclick="addTest('${p.id}')">+ فحص</button>
+      </div>
+    </div>
+
+    <h2>📷 الصور والفحوصات الورقية (${ph.length})</h2>
+    <div class="card">
+      <button class="cap" onclick="captureFor('${p.id}')">📸 التقاط صورة بالكاميرا أو من المعرض</button>
+      <div class="photos">${ph.map(x=>`<div class="ph"><button class="x" onclick="delPhoto('${p.id}','${x.id}')">✕</button><img src="${x.url}" onclick="viewPhoto('${p.id}','${x.id}')"><div class="t">${esc(x.type)}</div><div class="d">${x.date}${x.note?' — '+esc(x.note):''}</div></div>`).join('')}</div>
+    </div>
+
+    <h2>🧪 الفحوصات</h2><div class="card">${(p.tests||[]).length?p.tests.map(t=>`<div class="item"><span>${esc(t.name)} ${t.status==='done'?'✅':'⏳'}</span></div>`).join(''):'<div class="empty">لا توجد فحوصات</div>'}</div>
+    <h2>📋 الزيارات</h2><div class="card">${(p.visits||[]).length?p.visits.map(v=>`<div class="item"><span>${datef(v.date)} — ${esc(v.note)} ${v.bp?'(ضغط '+v.bp+')':''}</span></div>`).join(''):'<div class="empty">لا توجد زيارات</div>'}</div>
+    <h2>💰 الفواتير</h2><div class="card">
+      <button class="btn s sm" onclick="newInv('${p.id}')">+ فاتورة</button>
+      ${st.invoices.filter(i=>i.pid===p.id).map(i=>{const t=i.items.reduce((s,x)=>s+x.pr*x.q,0)-i.disc; const r=t-i.paid; return `<div class="item"><span>${i.id} — ${money(t)} ${r>0?'(متبقي '+money(r)+')':'(مدفوع)'}</span></div>`}).join('')}
+    </div>`;
+};
+window.waPatient=id=>{const p=P(id);const t=`مرحباً ${p.name} 🌸\nمن ${st.settings.name}\nأنتِ في الأسبوع ${wk(p.lmp)} من الحمل.`;st.messages.push({to:p.phone,name:p.name,text:t,at:new Date().toISOString()});save();window.open(`https://wa.me/${p.phone}?text=${encodeURIComponent(t)}`,'_blank')};
+window.addVisit=id=>{const n=prompt('ملاحظة الزيارة:');if(!n)return;const bp=prompt('الضغط (اختياري):')||'';const p=P(id);p.visits.push({date:new Date().toISOString().slice(0,10),note:n,bp});if(bp){p.bp=bp;if(parseInt(bp)>=140)p.risk='high'}save();openP(id);toast('تمت إضافة الزيارة')};
+window.addTest=id=>{const n=prompt('اسم الفحص:');if(!n)return;const p=P(id);p.tests.push({name:n,status:'pending'});save();openP(id);toast('تمت إضافة الفحص')};
+
+/* ============ الكاميرا والصور ============ */
+let curPid=null;
+window.captureFor=pid=>{
+  curPid=pid;
+  modal(`<h2 style="margin-top:0">📷 التقاط صورة</h2>
+    <label>نوع الصورة</label><select id="cp_t"><option>فحص ورقي</option><option>سونار</option><option>هوية</option><option>وصفة</option><option>تحليل</option><option>أخرى</option></select>
+    <label>ملاحظة</label><input id="cp_n" placeholder="اختياري">
+    <input type="file" id="cp_f" accept="image/*" capture="environment" style="margin-top:10px">
+    <div id="cp_prev" style="margin-top:10px"></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn g" onclick="closeM()">إلغاء</button><button class="btn p" id="cp_s" disabled onclick="savePhoto()">حفظ الصورة</button></div>`);
+  window._photo=null;
+  $('#cp_f').onchange=async e=>{
+    const f=e.target.files[0]; if(!f)return;
+    const url=await compress(f);
+    window._photo=url;
+    $('#cp_prev').innerHTML=`<img src="${url}" style="width:100%;border-radius:10px">`;
+    $('#cp_s').disabled=false;
+  };
+};
+function compress(file,max=900,q=.72){return new Promise(res=>{const r=new FileReader();r.onload=e=>{const i=new Image();i.onload=()=>{let w=i.width,h=i.height;if(w>max||h>max){const s=Math.min(max/w,max/h);w=Math.round(w*s);h=Math.round(h*s)}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);res(c.toDataURL('image/jpeg',q))};i.src=e.target.result};r.readAsDataURL(file)})}
+window.savePhoto=()=>{
+  if(!window._photo)return;
+  const p=P(curPid); p.photos=p.photos||[];
+  p.photos.push({id:'PH'+Date.now(),type:$('#cp_t').value,note:$('#cp_n').value.trim(),date:new Date().toISOString().slice(0,10),url:window._photo});
+  try{save();closeM();openP(curPid);toast('تم حفظ الصورة ✅')}catch(_){toast('الذاكرة ممتلئة — احذف بعض الصور')}
+};
+window.delPhoto=(pid,phid)=>{if(!confirm('حذف الصورة؟'))return;const p=P(pid);p.photos=p.photos.filter(x=>x.id!==phid);save();openP(pid);toast('تم الحذف')};
+window.viewPhoto=(pid,phid)=>{const x=P(pid).photos.find(p=>p.id===phid);$('#lbImg').src=x.url;$('#lbInfo').innerHTML=`${esc(x.type)} — ${x.date}${x.note?'<br>'+esc(x.note):''}`;$('#lb').classList.add('on')};
+
+/* ============ المتابعة ============ */
+function vFollow(){
+  const today=new Date().toISOString().slice(0,10);
+  const tmrw=new Date(Date.now()+864e5).toISOString().slice(0,10);
+  const tA=st.appts.filter(a=>a.date===today), mA=st.appts.filter(a=>a.date===tmrw);
+  const mk=arr=>arr.length?arr.map(a=>{const p=P(a.pid);return `<div class="item"><span><b>${esc(p?.name||'-')}</b> — ${a.time} — ${a.type}</span><button class="btn p sm" onclick="openP('${a.pid}')">فتح</button></div>`}).join(''):'<div class="empty">لا شيء</div>';
+  return `<h2>متابعة اليوم</h2><div class="card">${mk(tA)}</div><h2>متابعة الغد</h2><div class="card">${mk(mA)}</div>`;
+}
+
+/* ============ الفواتير ============ */
+const PRICES={'استشارة':25000,'متابعة':15000,'سونار':20000,'سونار 4D':45000,'فحص سكر':12000,'تحليل زلال':5000,'ولادة طبيعية':250000,'ولادة قيصرية':650000};
+window.newInv=pid=>{
+  const keys=Object.keys(PRICES);
+  modal(`<h2 style="margin-top:0">🧾 فاتورة جديدة</h2>
+    <label>الخدمة</label><select id="iv_s">${keys.map(k=>`<option value="${k}">${k} — ${money(PRICES[k])}</option>`).join('')}</select>
+    <div class="row"><div><label>خصم</label><input id="iv_d" type="number" value="0"></div><div><label>مدفوع</label><input id="iv_p" type="number" value="0"></div></div>
+    <label>طريقة الدفع</label><select id="iv_m"><option>نقداً</option><option>بنكك</option><option>تحويل</option></select>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn g" onclick="closeM()">إلغاء</button><button class="btn p" onclick="saveInv('${pid}')">حفظ</button></div>`);
+};
+window.saveInv=pid=>{
+  const s=$('#iv_s').value;
+  st.invoices.push({id:'I'+Date.now(),pid,date:new Date().toISOString().slice(0,10),items:[{n:s,pr:PRICES[s],q:1}],disc:+$('#iv_d').value||0,paid:+$('#iv_p').value||0,method:$('#iv_m').value});
+  save();closeM();openP(pid);toast('تم إنشاء الفاتورة');
+};
+
+/* ============ التقرير ============ */
+function vReport(){
+  const tot=st.invoices.reduce((s,i)=>s+(i.paid||0),0);
+  const due=st.invoices.reduce((s,i)=>{const t=i.items.reduce((a,x)=>a+x.pr*x.q,0)-i.disc;return s+Math.max(0,t-i.paid)},0);
+  return `<div class="stats"><div class="stat"><b>${money(tot)}</b><span>إجمالي المدفوع</span></div><div class="stat"><b>${money(due)}</b><span>الذمم</span></div><div class="stat"><b>${st.invoices.length}</b><span>الفواتير</span></div></div>
+  <div class="card"><h2 style="margin-top:0">كل الفواتير</h2>
+    ${st.invoices.map(i=>{const p=P(i.pid);const t=i.items.reduce((a,x)=>a+x.pr*x.q,0)-i.disc;return `<div class="item"><span>${i.id} — ${esc(p?.name||'')} — ${money(t)}</span><span>${t-i.paid>0?'<span class="badge b3">متبقي '+money(t-i.paid)+'</span>':'<span class="badge b1">مدفوع</span>'}</span></div>`}).join('')||'<div class="empty">لا توجد فواتير</div>'}
+  </div>`;
+}
+
+/* ============ الرسائل ============ */
+function vMessages(){
+  return `<div class="card"><h2 style="margin-top:0">سجل الرسائل المُرسلة</h2>
+    ${st.messages.length?st.messages.slice().reverse().map(m=>`<div class="item"><div><b>${esc(m.name)}</b><br><span style="font-size:12px;color:var(--mut)">${esc(m.text).replace(/\n/g,'<br>')}</span></div></div>`).join(''):'<div class="empty">لا توجد رسائل</div>'}
+  </div>`;
+}
+
+/* ============ الإعدادات ============ */
+function vSettings(){
+  return `<div class="card"><h2 style="margin-top:0">لون التطبيق</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">${COLORS.map(c=>`<button onclick="setColor('${c}')" style="width:42px;height:42px;border-radius:12px;border:3px solid ${c===st.color?'var(--txt)':'transparent'};background:${c};cursor:pointer"></button>`).join('')}</div>
+  </div>
+  <div class="card"><h2 style="margin-top:0">الإعدادات</h2>
+    <label>اسم العيادة</label><input value="${esc(st.settings.name)}" onchange="st.settings.name=this.value;save()">
+    <label>رقم واتساب العيادة</label><input value="${st.settings.wa}" onchange="st.settings.wa=this.value;save()">
+  </div>
+  <div class="card"><h2 style="margin-top:0">النسخ الاحتياطي</h2>
+    <button class="btn g" onclick="backup()">تصدير نسخة</button>
+    <button class="btn d" onclick="resetAll()">إعادة تعيين</button>
+  </div>`;
+}
+window.setColor=c=>{st.color=c;save();applyTheme();draw();toast('تم تغيير اللون')};
+window.backup=()=>{const b=new Blob([JSON.stringify(st,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='clinic-backup.json';a.click()};
+window.resetAll=()=>{if(!confirm('حذف كل البيانات؟'))return;localStorage.removeItem(K);st=seed();save();draw();toast('تمت إعادة التعيين')};
+
+/* ============ التشغيل ============ */
+applyTheme();drawTabs();draw();
+</script>
+</body>
+</html>
